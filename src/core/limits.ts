@@ -11,7 +11,7 @@ export const FORMAT_MAX_SIDE: Record<OutputFormat, number | null> = {
   png: null,
 };
 
-// 「重い」警告の目安：1ページを RGBA で持ったときの大きさ（仮の値。段階 5 で測って決める）
+// 「重い」警告の目安：1ページを RGBA で持ったときの大きさ（2026-12-24 に 400MB で確定）
 export const HEAVY_PAGE_BYTES = 400 * 1024 * 1024;
 
 export type IssueCode = 'empty' | 'overflow' | 'formatLimit' | 'heavy';
