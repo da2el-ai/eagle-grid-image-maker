@@ -141,6 +141,7 @@ npm run build:release
 
 ## 現在の状況
 
+- 2026-12-24 に v1.1.0 を公開した（プリセット機能を追加）
 - 2026-11-23 に v1.0.0 を公開した（GitHub の Releases に、Mac 用と Windows 用の `.eagleplugin`）。Releases からダウンロードしたものが、インストールから書き出しまで動くことを確かめた
 - 実装は [04_実装計画.md](.claude/specs/04_実装計画.md) の段階 0〜6 で進めた。段階ごとの結果と決めたことは 04 の 3〜4 章にある
 - 技術検証（TV-01〜TV-15）の結果は [03_技術検証事項.md](.claude/specs/03_技術検証事項.md) の 10 章（macOS）と 11 章（Windows）にある
