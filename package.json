@@ -1,6 +1,6 @@
 {
   "name": "eagle-grid-image-maker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Eagle で選んだ画像を格子状に並べて、1枚のグリッド画像として書き出すプラグイン",
   "type": "module",
