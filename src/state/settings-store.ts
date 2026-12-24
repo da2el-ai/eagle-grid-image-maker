@@ -94,7 +94,7 @@ export function saveSettings(storage: KeyValueStorage | null, s: Settings): void
   }
 }
 
-function defaultStorage(): KeyValueStorage | null {
+export function defaultStorage(): KeyValueStorage | null {
   try {
     return globalThis.localStorage ?? null;
   } catch {

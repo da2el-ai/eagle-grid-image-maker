@@ -10,17 +10,26 @@ export interface DialogButton {
   kind?: 'primary' | 'danger';
 }
 
+// 文字の入力欄。validate はエラーの文言を返す（なければ null）
+export interface DialogInput {
+  label: string;
+  value: string; // 最初に入れておく文字
+  maxLength?: number;
+  validate?: (value: string) => string | null; // 前後の空白を除いた値を渡す
+}
+
 export interface DialogRequest {
   title: string;
   body?: string;
   danger?: boolean;
   list?: { name: string; reason: string }[];
+  input?: DialogInput; // 空のままでは、cancelId 以外のボタンを押せない
   buttons: DialogButton[];
   cancelId: string; // Esc で閉じたときに返す id
 }
 
 interface OpenDialog extends DialogRequest {
-  resolve: (id: string) => void;
+  resolve: (id: string, text: string) => void;
 }
 
 export interface UiState {
@@ -37,19 +46,27 @@ export function createUiStore() {
   // ダイアログを出して、押されたボタンの id を返す
   function ask(req: DialogRequest): Promise<string> {
     // 前のダイアログが残っていたら、キャンセルとして閉じる
-    state.dialog?.resolve(state.dialog.cancelId);
+    state.dialog?.resolve(state.dialog.cancelId, '');
     return new Promise((resolve) => {
       state.dialog = { ...req, resolve };
     });
   }
 
-  function choose(id: string): void {
-    const d = state.dialog;
-    state.dialog = null;
-    d?.resolve(id);
+  // 文字を入力するダイアログを出して、入力した文字を返す。やめたら null
+  function askText(req: DialogRequest & { input: DialogInput }): Promise<string | null> {
+    state.dialog?.resolve(state.dialog.cancelId, '');
+    return new Promise((resolve) => {
+      state.dialog = { ...req, resolve: (id, text) => resolve(id === req.cancelId ? null : text) };
+    });
   }
 
-  return { state, ask, choose };
+  function choose(id: string, text = ''): void {
+    const d = state.dialog;
+    state.dialog = null;
+    d?.resolve(id, text);
+  }
+
+  return { state, ask, askText, choose };
 }
 
 export type UiStore = ReturnType<typeof createUiStore>;

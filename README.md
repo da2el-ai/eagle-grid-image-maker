@@ -21,6 +21,7 @@ A plugin for the image management app [Eagle](https://eagle.cool/). It arranges 
 - `Ctrl / ⌘ + drag` an image to move it anywhere in the grid
 - Add a title, headers for each column and row, and X-axis / Y-axis titles
 - Remove images you don't need
+- Save settings as presets and switch between them
 - Images that don't fit on one page are split into multiple numbered pages
 
 
@@ -78,6 +79,19 @@ A plugin for the image management app [Eagle](https://eagle.cool/). It arranges 
 | Export | Format (JPEG / PNG / WebP), quality |
 
 
+### Presets
+
+Save the settings under a name, and recall them from the list above the preview.
+
+| Button | Result |
+|---|---|
+| Save | Overwrite the selected preset with the current settings |
+| Save as… | Save the current settings as a new preset |
+| Rename | Rename the selected preset |
+| Delete | Delete the selected preset (the current settings do not change) |
+
+When you change a setting, `<unsaved>` is added to the preset name. Choose the same preset again to go back to the saved settings.
+
 ### Preview controls
 
 | Action | Result |
@@ -94,6 +108,7 @@ A plugin for the image management app [Eagle](https://eagle.cool/). It arranges 
 ## Good to know
 
 - Settings are saved automatically and restored the next time you open the plugin
+- Presets do not include the sort order
 - Exporting large images takes a lot of time and memory. A warning appears when the size goes over a guideline
 - Only the first frame of a GIF is used
 - If an export fails or is stopped partway, only the pages that were finished are kept

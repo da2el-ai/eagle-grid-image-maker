@@ -4,6 +4,8 @@ import type { Settings } from './core/settings';
 import type { Actions } from './state/actions';
 import type { ExportStore } from './state/export-store';
 import type { GridStore } from './state/grid-store';
+import type { PresetActions } from './state/preset-actions';
+import type { PresetsStore } from './state/presets-store';
 import type { UiStore } from './state/ui-store';
 import type { View } from './state/view';
 
@@ -14,6 +16,8 @@ export interface AppContext {
   view: View;
   actions: Actions;
   exp: ExportStore;
+  presets: PresetsStore;
+  presetActions: PresetActions;
   fonts: Ref<string[] | null | 'loading'>; // OS のフォント（取れなければ null）
 }
 

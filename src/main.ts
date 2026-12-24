@@ -10,6 +10,8 @@ import { loadSharp } from './platform/sharp';
 import { createActions } from './state/actions';
 import { createExportStore } from './state/export-store';
 import { createGridStore } from './state/grid-store';
+import { createPresetActions } from './state/preset-actions';
+import { createPresetsStore } from './state/presets-store';
 import { createSaveAction } from './state/save-action';
 import { createSettingsStore } from './state/settings-store';
 import { createUiStore } from './state/ui-store';
@@ -48,8 +50,10 @@ async function boot(): Promise<void> {
   const exp = createExportStore();
   const view = createView(settings, grid, ui, canvasMeasure, exp);
   const actions = createActions(grid, ui, exp, createSaveAction(settings, grid, ui, exp));
+  const presets = createPresetsStore(settings);
+  const presetActions = createPresetActions(presets, ui, () => view.exporting.value);
   const fonts = ref<string[] | null | 'loading'>('loading');
-  const ctx: AppContext = { settings, grid, ui, view, actions, exp, fonts };
+  const ctx: AppContext = { settings, grid, ui, view, actions, exp, presets, presetActions, fonts };
 
   // 開発用のリモート受付から状態を見られるようにする
   if (import.meta.env.MODE === 'development') {

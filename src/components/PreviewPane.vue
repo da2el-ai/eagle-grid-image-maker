@@ -345,6 +345,7 @@ defineExpose({
 
     <div class="banners">
       <div v-if="drag?.kind === 'reorder'" class="pill reorder" role="status">{{ t('preview.reordering') }}</div>
+      <div v-if="ui.state.trash" class="pill trash" role="status">{{ t('toolbar.trashHint') }}</div>
       <div v-if="state.status === 'loading'" class="pill" role="status">
         <span class="spinner" aria-hidden="true" />
         <span>{{ t('preview.loading') }}</span>
@@ -456,6 +457,11 @@ defineExpose({
 .pill.reorder {
   background: #1f3a6e;
   border-color: var(--accent);
+}
+.pill.trash {
+  background: #3a2421;
+  border-color: rgba(229, 113, 91, 0.55);
+  color: #ffd7d2;
 }
 .spinner {
   width: 12px;

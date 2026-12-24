@@ -3,7 +3,7 @@
 // - 127.0.0.1 だけで待ち受ける小さな HTTP サーバー
 // - 起動するたびに合言葉（トークン）を作り、<リポジトリ>/.cache/remote.json に書き出す
 // - POST /eval で送られた JavaScript をプラグインの中で実行し、結果を JSON で返す
-// - 実行する前に、開いているライブラリが test-library であることを毎回確かめる
+// - 実行する前に、開いているライブラリが「開発用」であることを毎回確かめる
 // =====================================================================
 import type * as Http from 'http';
 import type * as Crypto from 'crypto';
@@ -11,7 +11,7 @@ import { nodeFs, nodePath, nodeRequire } from '../platform/node';
 import { pluginDir } from '../platform/plugin-dir';
 
 // テストに使ってよいライブラリの名前
-const TEST_LIBRARY = 'test-library';
+const TEST_LIBRARY = '開発用';
 const DEFAULT_PORT = 41700;
 
 interface LogEntry {

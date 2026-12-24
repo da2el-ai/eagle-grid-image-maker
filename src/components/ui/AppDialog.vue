@@ -1,25 +1,42 @@
 <script setup lang="ts">
 // 確認ダイアログ（ui-store の dialog を表示する）
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { DialogRequest } from '../../state/ui-store';
 import AppIcon from './AppIcon.vue';
 
 const props = defineProps<{ dialog: DialogRequest }>();
-const emit = defineEmits<{ choose: [id: string] }>();
+const emit = defineEmits<{ choose: [id: string, text: string] }>();
 
 const root = ref<HTMLElement | null>(null);
+const text = ref(props.dialog.input?.value ?? '');
+const error = computed(() => props.dialog.input?.validate?.(text.value.trim()) ?? null);
+const blocked = computed(() => !!props.dialog.input && (!text.value.trim() || !!error.value));
+
+// 入力欄で Enter：主ボタンを押す。日本語の変換を決める Enter では押さない
+function onEnter(e: KeyboardEvent): void {
+  if (e.isComposing) return;
+  e.preventDefault();
+  const ok = props.dialog.buttons.find((b) => b.kind === 'primary');
+  if (ok && !blocked.value) emit('choose', ok.id, text.value);
+}
 
 function onKey(e: KeyboardEvent): void {
-  if (e.key === 'Escape') {
+  if (e.key === 'Escape' && !e.isComposing) {
     e.preventDefault();
-    emit('choose', props.dialog.cancelId);
+    emit('choose', props.dialog.cancelId, '');
   }
 }
 
 onMounted(() => {
   window.addEventListener('keydown', onKey);
-  // 主ボタンに合わせる
-  nextTick(() => root.value?.querySelector<HTMLButtonElement>('button.primary, button.danger, button')?.focus());
+  // 入力欄があれば入力欄に、なければ主ボタンに合わせる
+  nextTick(() => {
+    const input = root.value?.querySelector<HTMLInputElement>('input');
+    if (input) {
+      input.focus();
+      input.select();
+    } else root.value?.querySelector<HTMLButtonElement>('button.primary, button.danger, button')?.focus();
+  });
 });
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
 </script>
@@ -32,6 +49,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
         <div class="title">{{ dialog.title }}</div>
       </div>
       <div v-if="dialog.body" class="body">{{ dialog.body }}</div>
+      <div v-if="dialog.input" class="field">
+        <input v-model="text" class="input" type="text" spellcheck="false" :maxlength="dialog.input.maxLength" :aria-label="dialog.input.label" :placeholder="dialog.input.label" @keydown.enter="onEnter" />
+        <div v-if="error" class="error" role="alert">{{ error }}</div>
+      </div>
       <div v-if="dialog.list && dialog.list.length" class="list">
         <div v-for="(row, i) in dialog.list" :key="i" class="list-row">
           <span class="name">{{ row.name }}</span>
@@ -39,7 +60,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
         </div>
       </div>
       <div class="buttons">
-        <button v-for="b in dialog.buttons" :key="b.id" type="button" class="btn" :class="b.kind" @click="emit('choose', b.id)">
+        <button v-for="b in dialog.buttons" :key="b.id" type="button" class="btn" :class="b.kind" :disabled="blocked && b.id !== dialog.cancelId" @click="emit('choose', b.id, text)">
           {{ b.label }}
         </button>
       </div>
@@ -86,6 +107,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
   color: var(--text-muted);
   line-height: 1.6;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.field .input {
+  width: 100%;
+  height: 30px;
+}
+.error {
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 11.5px;
 }
 .list {
   display: flex;
